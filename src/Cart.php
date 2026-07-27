@@ -212,11 +212,7 @@ class Cart
      */
     public function content()
     {
-        if (is_null($this->session->get($this->instance))) {
-            return new Collection([]);
-        }
-
-        return $this->session->get($this->instance);
+        return $this->getContent();
     }
 
     /**
@@ -458,6 +454,12 @@ class Cart
         $content = $this->session->has($this->instance)
             ? $this->session->get($this->instance)
             : new Collection;
+
+        if (is_array($content)) {
+            $content = new Collection($content);
+
+            $this->session->put($this->instance, $content);
+        }
 
         return $content;
     }
