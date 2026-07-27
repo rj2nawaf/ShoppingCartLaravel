@@ -464,6 +464,19 @@ class CartTest extends TestCase
     }
 
     #[Test]
+    public function it_will_convert_array_session_content_to_a_collection()
+    {
+        $this->app->make('session')->put('cart.default', []);
+
+        $cart = $this->getCart();
+
+        $cart->add(new BuyableProduct);
+
+        $this->assertInstanceOf(Collection::class, $cart->content());
+        $this->assertEquals(1, $cart->count());
+    }
+
+    #[Test]
     public function it_will_include_the_tax_and_subtotal_when_converted_to_an_array()
     {
         $cart = $this->getCart();
